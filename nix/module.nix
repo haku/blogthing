@@ -21,6 +21,25 @@
     };
 
     config = mkIf cfg.enable {
+      users = {
+        groups.blogthing = {};
+        users.blogthing = {
+          isSystemUser = true;
+          group = "blogthing";
+        };
+      };
+
+      services.postgresql = {
+        enable = true;
+        ensureDatabases = [ "blogthing" ];
+        ensureUsers = [
+          {
+            name = username;
+            ensureDBOwnership = true;
+          }
+        ];
+      };
+
       systemd.services.blogthing = {
         after = [ "network-online.target" ];
         requires = [ "network-online.target" ];
