@@ -51,7 +51,7 @@
         mkdir -p "$sp/static"
         install -m644 ./static/* "$sp/static"
 
-        makeWrapper "${lib.getExe env}" $bin/blogthing --add-flags "$sp/blogthing"
+        makeWrapper "${lib.getExe env}" $bin/blogthing --add-flags "$sp/server.py"
 
         runHook postInstall
       '';
