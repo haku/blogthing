@@ -8,11 +8,13 @@ import flask
 import flask_compress
 import flask_session
 import json
+import logging
 import os
 
 from filetypes import TYPE_TO_EXTENSION
 import db_storage
 
+logging.getLogger("werkzeug").disabled = True
 
 store = db_storage.DbStorage()
 
