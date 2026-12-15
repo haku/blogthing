@@ -10,6 +10,10 @@
     options.services.blogthing = {
       enable = mkEnableOption "enable blogthing service.";
 
+      environment = mkOption {
+        type = types.listOf types.string;
+      };
+
       environmentFile = mkOption {
         description = "systemd EnvironmentFile containing OPENID_CLIENT_ID and OPENID_CLIENT_SECRET.";
         type = types.path;
@@ -23,6 +27,7 @@
         wantedBy = [ "default.target" ];
         serviceConfig = {
           DynamicUser = true;
+          Environment = cfg.environment;
           EnvironmentFile = cfg.environmentFile;
           StateDirectory = "blogthing";
           ExecStart = lib.escapeShellArgs([
