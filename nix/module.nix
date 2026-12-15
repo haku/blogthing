@@ -34,7 +34,7 @@
         ensureDatabases = [ "blogthing" ];
         ensureUsers = [
           {
-            name = username;
+            name = "blogthing";
             ensureDBOwnership = true;
           }
         ];
