@@ -14,11 +14,6 @@
         description = "systemd EnvironmentFile containing OPENID_CLIENT_ID and OPENID_CLIENT_SECRET.";
         type = types.path;
       };
-
-      port = mkOption {
-        description = "Port to bind to.";
-        type = types.int;
-      };
     };
 
     config = mkIf cfg.enable {
@@ -32,7 +27,6 @@
           StateDirectory = "blogthing";
           ExecStart = lib.escapeShellArgs([
               "${getExe perSystem.self'.packages.blogthing}"
-              "--port" cfg.port
           ]);
           Restart = "on-failure";
           RestartSec = "300";
