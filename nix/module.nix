@@ -11,7 +11,7 @@
       enable = mkEnableOption "enable blogthing service.";
 
       environment = mkOption {
-        type = types.listOf types.string;
+        type = types.listOf types.str;
       };
 
       environmentFile = mkOption {
