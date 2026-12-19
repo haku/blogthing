@@ -42,6 +42,7 @@ def authorize():
   if info:
     flask.session['auth_name'] = info['name']
     print(f"Auth successful, session: {flask.session}")
+    # TODO redirect to pre-login url?
     return flask.redirect('/')
   else:
     flask.abort(400, "Auth token missing userinfo.")
@@ -52,13 +53,18 @@ def require_login():
     return None
   if flask.session.get('auth_name'):
     return None
-  redirect_uri = flask.url_for('authorize', _external=True)
+  redirect_uri = flask.url_for('authorize', _external=True, _scheme='https')
   return oauth.openid.authorize_redirect(redirect_uri)
 
 
 @app.route("/")
 def serve_root():
   return flask.send_file("static/index.html")
+
+# TODO add thing_id to url
+@app.route("/thing")
+def serve_thing():
+  return flask.send_file("static/editor.html")
 
 @app.get("/api/things")
 def serve_things_root_get():
